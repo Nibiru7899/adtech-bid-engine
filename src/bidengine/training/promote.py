@@ -8,8 +8,10 @@ oracle cal days, never the test days). Gates, all of which must pass:
                    bound below `max_ne_regression` (it is not meaningfully worse);
   4. calibration - |Σp/Σy - 1| of the challenger is below `max_calibration_error`.
 
-    python -m bidengine.training.promote --challenger models/prod           # dry run: table only
-    python -m bidengine.training.promote --challenger models/prod --apply   # archive + swap + report
+    # dry run: table only
+    python -m bidengine.training.promote --challenger models/prod
+    # archive + swap + report
+    python -m bidengine.training.promote --challenger models/prod --apply
 
 The gate logic is the pure function `decide`, so it is unit-tested without any data files.
 """
@@ -195,9 +197,7 @@ def score(
     def ne(yy: F, pp: F) -> float:
         return m.normalized_entropy(yy, pp, base)
 
-    delta = m.paired_bootstrap_delta(
-        ne, y, p_chall, p_champ, day, n_boot=cfg.n_boot, seed=cfg.seed
-    )
+    delta = m.paired_bootstrap_delta(ne, y, p_chall, p_champ, day, n_boot=cfg.n_boot, seed=cfg.seed)
     champ = ModelMetrics(
         champion_dir.name, list(meta_c["features"]), ne(y, p_champ),
         m.calibration_ratio(y, p_champ), int(np.isnan(p_champ).sum()),
@@ -226,7 +226,9 @@ def score(
 # ---------------------------------------------------------------- apply (filesystem only)
 
 
-def apply_promotion(champion_dir: Path, challenger_dir: Path, archive_root: Path, stamp: str) -> Path:
+def apply_promotion(
+    champion_dir: Path, challenger_dir: Path, archive_root: Path, stamp: str
+) -> Path:
     """Archive the current champion to archive_root/stamp, then replace it with the challenger.
     The challenger is staged first so a failed copy never leaves an empty champion."""
     archive = archive_root / stamp
