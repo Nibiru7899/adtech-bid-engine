@@ -1,0 +1,5 @@
+maturity_days: 7       # campaign stats use y = 'attributed within this many days', counted only after this long
+alpha: 100.0           # campaign-rate smoothing strength
+rare_min_freq: 100     # categories seen fewer times in train become -1 (OTHER)
+rare_cols: [campaign, cat1, cat2, cat3, cat4, cat5, cat6, cat7, cat8, cat9]   # all get dense codes
+chunk_rows: 200000

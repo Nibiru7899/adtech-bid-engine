@@ -1,0 +1,32 @@
+# data & artifacts
+data/**
+!data/**/
+!data/**/.gitkeep
+mlruns/
+models/*
+!models/.gitkeep
+*.parquet
+*.csv.gz
+*.tsv
+*.duckdb
+*.onnx
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+# secrets
+.env
+kaggle.json
+# terraform
+.terraform/
+*.tfstate*
+*.tfvars
+# dbt
+dbt/target/
+dbt/logs/
+mlflow.db
+mlflow-data/
+reports/k6/

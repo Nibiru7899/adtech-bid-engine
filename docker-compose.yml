@@ -1,0 +1,35 @@
+services:
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+    # not published: reachable only inside the compose network
+
+  api:
+    build: .
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      MODEL_DIR: /models/champion
+    volumes:
+      - ./models:/models:ro
+      - ./data/processed/feature_state.json:/app/data/processed/feature_state.json:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      retries: 10
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.17.2
+    command: ["mlflow", "server", "--host", "0.0.0.0", "--backend-store-uri", "sqlite:////mlflow/mlflow.db"]
+    volumes:
+      - ./mlflow-data:/mlflow
+    ports:
+      - "5000:5000"

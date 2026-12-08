@@ -1,0 +1,14 @@
+[theme]
+base = "light"
+# Okabe-Ito blue (5.1:1 on white) for the one accent; near-black text (16:1) on white.
+primaryColor = "#0072B2"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F4F7"
+textColor = "#1F2328"
+font = "sans serif"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false

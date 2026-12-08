@@ -1,0 +1,14 @@
+# Time splits, anchored backward from the last day whose 30-day label window is fully observed.
+# Chosen from docs/data_audit.md (ADR-0002). Days are integers: day = timestamp // 86400.
+label: attribution          # primary label y_attr_w (E1 compares with `conversion`)
+window_days: 30             # W: dataset defines conversion as "within 30 days"; fully observed for all rows
+last_mature_day: 30
+oracle:
+  train: [0, 23]
+  cal: [24, 26]
+  test: [27, 30]
+production_realistic:       # parameters to be finalised in Session 2 (experiment E2)
+  train: [0, 16]            # train ends 7 days before the cal window starts
+  label_cutoff_day: 24      # labels visible = conversion_timestamp < 24*86400
+  cal: [24, 26]
+  test: [27, 30]

@@ -1,0 +1,10 @@
+# Promotion gate: a challenger replaces models/champion only if every gate passes.
+# Both models are scored on the SAME recent labelled window. It must never overlap the test days.
+window: null                  # [lo, hi] days; null = the oracle cal days from split.yaml
+label: y_attr_w               # label column scored on the window
+max_ne_regression: 0.002      # challenger NE may be worse by at most this (95% CI upper bound)
+max_calibration_error: 0.05   # |Σp/Σy - 1| must be below this for the challenger
+n_boot: 200                   # paired bootstrap resamples over whole days
+seed: 0
+champion_dir: models/champion
+archive_dir: models/archive

@@ -1,0 +1,7 @@
+scale: 1.0
+scales: [0.25, 0.5, 1.0, 2.0]   # sweep of the bid multiplier s
+floor_frac: 0.0          # floor as a fraction of the p99 cost
+cap_mult: 1.0            # cap = cap_mult * p99 of logged train cost
+eu_sigmas: [0.25, 0.5, 1.0, 1.5]
+budget_fracs: [0.25, 0.5, 1.0]   # budget-capped replay: fraction of logged spend
+flat_bid_label: avg_cpo_times_base_rate

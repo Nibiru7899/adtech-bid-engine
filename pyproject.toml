@@ -1,0 +1,87 @@
+[project]
+name = "bidengine"
+version = "0.1.0"
+description = "Calibrated conversion prediction and bidding on the Criteo attribution dataset"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "duckdb>=1.1",
+  "polars>=1.0",
+  "pyarrow>=17",
+  "numpy>=2.0",
+  "scikit-learn>=1.5",
+  "pydantic>=2.8",
+  "pydantic-settings>=2.4",
+  "pyyaml>=6",
+  "structlog>=24",
+  "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+train = ["lightgbm>=4.5", "mlflow>=2.17", "matplotlib>=3.9"]
+serve = ["fastapi>=0.115", "uvicorn[standard]>=0.32", "redis>=5.2", "lightgbm>=4.5"]
+ui = ["streamlit>=1.40", "plotly>=5.24"]
+monitor = ["evidently>=0.4,<0.5", "pandas>=2.2"]
+deep = ["torch>=2.4"]   # large (>200 MB): install only after asking (AGENTS §9)
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "hypothesis>=6",
+  "ruff>=0.6",
+  "mypy>=1.11",
+  "pre-commit>=3.8",
+  "types-pyyaml",
+  "fakeredis>=2.26",
+  "httpx>=0.27",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bidengine"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "T20"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*", "duckdb.*", "yaml.*", "scipy.*", "lightgbm.*", "shap.*", "mlflow.*", "fastapi.*", "redis.*", "uvicorn.*", "pyarrow.*", "streamlit.*", "evidently.*", "plotly.*", "matplotlib.*", "joblib.*", "fakeredis.*", "torch.*"]
+disallow_untyped_calls = false
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+addopts = "-x -q"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/bidengine/data/*" = ["T201"]
+"src/bidengine/data/audit.py" = ["T201", "E501"]
+"scripts/*" = ["T201"]
+"src/bidengine/training/evaluate.py" = ["E501"]
+"src/bidengine/training/experiments.py" = ["E501"]
+"src/bidengine/training/deep.py" = ["E501"]
+"tests/test_api.py" = ["E501"]
+"src/bidengine/monitoring/drift.py" = ["E501"]
+"src/bidengine/ui/*" = ["E501"]
+"src/bidengine/training/dataset.py" = ["E501"]
+"src/bidengine/training/baselines.py" = ["E501", "E731"]
+
+[[tool.mypy.overrides]]
+module = ["bidengine.serving.app", "bidengine.ui.app"]
+disallow_untyped_decorators = false
+
+[[tool.mypy.overrides]]
+module = ["bidengine.training.deep"]
+disallow_subclassing_any = false
+warn_return_any = false
